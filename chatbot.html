@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple AI Chatbot</title>
+    <style>
+        body { font-family: Arial; }
+        #chat-box { border: 1px solid black; height: 300px; overflow-y: auto; padding: 10px; }
+        .user-message { color: blue; }
+        .bot-message { color: green; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<h2>AI Chatbot</h2>
+
+<div id="chat-box"></div>
+
+<input type="text" id="chat-input" placeholder="Type message...">
+<button id="send-btn" onclick="sendMessage()">Send</button>
+
+<script>
+    function sendMessage() {
+        let input = document.getElementById("chat-input").value;
+        let chatBox = document.getElementById("chat-box");
+
+        let userMsg = document.createElement("div");
+        userMsg.className = "user-message";
+        userMsg.innerText = input;
+        chatBox.appendChild(userMsg);
+
+        setTimeout(() => {
+            let botMsg = document.createElement("div");
+            botMsg.className = "bot-message";
+
+            if (input.toLowerCase() === "hello") {
+                botMsg.innerText = "Hello! How can I help you?";
+            }
+            else if (input.toLowerCase().includes("capital of france")) {
+                botMsg.innerText = "The capital of France is Paris.";
+            }
+            else {
+                botMsg.innerText = "I am not completely sure about that.";
+            }
+
+            chatBox.appendChild(botMsg);
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
